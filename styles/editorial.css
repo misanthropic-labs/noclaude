@@ -1653,6 +1653,9 @@ code {
   background: var(--paper);
   border: 1px solid var(--rule);
   max-width: 780px;
+  max-height: 92dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   width: 100%;
   padding: 22px 24px;
 }

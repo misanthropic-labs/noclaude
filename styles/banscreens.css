@@ -718,33 +718,187 @@
 }
 
 @media (max-width: 720px) {
-  .kyc-split-frame,
-  .fin-grid,
-  .restricted-ledger {
+  body:not(.force-landscape) .kyc-split-frame,
+  body:not(.force-landscape) .fin-grid,
+  body:not(.force-landscape) .restricted-ledger {
     grid-template-columns: 1fr;
   }
-  .kyc-pane.verified,
-  .fin-login-card {
+  body:not(.force-landscape) .kyc-pane.verified,
+  body:not(.force-landscape) .fin-login-card {
     border-right: none;
     border-bottom: 1px solid #3a3530;
   }
-  .app-topbar {
+  body:not(.force-landscape) .app-topbar {
     flex-wrap: wrap;
     height: auto;
     padding: 8px 14px;
     gap: 4px 10px;
   }
-  .app-body-center {
+  body:not(.force-landscape) .app-body-center {
     padding: 16px 14px;
   }
-  .ban-dock {
+  body:not(.force-landscape) .ban-dock {
     flex-wrap: wrap;
     justify-content: center;
     padding: 8px 12px;
     gap: 6px 10px;
   }
-  .ban-dock-note {
+  body:not(.force-landscape) .ban-dock-note {
     width: 100%;
     text-align: center;
   }
+}
+
+/* Compact landscape Ban Screens (both native landscape phone & CSS forced-landscape) */
+@media (max-height: 540px) and (orientation: landscape) {
+  .app-topbar {
+    height: 36px;
+    padding: 0 14px;
+  }
+  .app-body-center {
+    padding: 12px 16px;
+  }
+  .ban-center h2,
+  .restricted-doc h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+  .ban-center p,
+  .restricted-lead,
+  .restricted-sub {
+    font-size: 12.5px;
+    margin-bottom: 10px;
+  }
+  .ban-trigger-callout {
+    margin: 0 auto 10px;
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+  .ban-dock {
+    padding: 6px 14px;
+    gap: 6px 10px;
+  }
+  .ban-dock-note {
+    font-size: 10px;
+  }
+  .dock-btn {
+    height: 28px;
+    padding: 0 10px;
+    font-size: 10.5px;
+  }
+  .kyc-pane-bar {
+    padding: 6px 10px;
+    font-size: 9.5px;
+  }
+  .kyc-pane-body {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+  .face-scanner svg {
+    width: 66px;
+    height: 76px;
+  }
+  .kyc-pane-body h4 {
+    font-size: 16px;
+    margin: 0;
+  }
+  .kyc-step-status {
+    font-size: 11.5px;
+  }
+  .kyc-step-sub {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  .kyc-demo-btn {
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+  .kyc-ledger {
+    gap: 2px;
+    padding-top: 6px;
+    font-size: 10px;
+  }
+  .ban-parody-tag {
+    margin-top: 6px;
+    font-size: 9px;
+  }
+}
+
+body.force-landscape .app-topbar {
+  height: 36px;
+  padding: 0 14px;
+}
+body.force-landscape .app-body-center {
+  padding: 8px 14px;
+}
+body.force-landscape .ban-center h2,
+body.force-landscape .restricted-doc h2 {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+body.force-landscape .ban-center p,
+body.force-landscape .restricted-lead,
+body.force-landscape .restricted-sub {
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+body.force-landscape .ban-trigger-callout {
+  margin: 0 auto 8px;
+  padding: 5px 10px;
+  font-size: 10.5px;
+}
+body.force-landscape .ban-dock {
+  padding: 6px 14px;
+  gap: 6px 10px;
+}
+body.force-landscape .ban-dock-note {
+  font-size: 10px;
+}
+body.force-landscape .dock-btn {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 10.5px;
+}
+body.force-landscape .kyc-split-frame,
+body.force-landscape .fin-grid {
+  grid-template-columns: 1fr 1fr;
+}
+body.force-landscape .restricted-ledger {
+  grid-template-columns: repeat(3, 1fr);
+}
+body.force-landscape .kyc-pane-bar {
+  padding: 6px 10px;
+  font-size: 9.5px;
+}
+body.force-landscape .kyc-pane-body {
+  padding: 10px 12px;
+  gap: 6px;
+}
+body.force-landscape .face-scanner svg {
+  width: 66px;
+  height: 76px;
+}
+body.force-landscape .kyc-pane-body h4 {
+  font-size: 16px;
+  margin: 0;
+}
+body.force-landscape .kyc-step-status {
+  font-size: 11.5px;
+}
+body.force-landscape .kyc-step-sub {
+  font-size: 11px;
+  line-height: 1.4;
+}
+body.force-landscape .kyc-demo-btn {
+  padding: 5px 10px;
+  font-size: 11px;
+}
+body.force-landscape .kyc-ledger {
+  gap: 2px;
+  padding-top: 6px;
+  font-size: 10px;
+}
+body.force-landscape .ban-parody-tag {
+  margin-top: 6px;
+  font-size: 9px;
 }

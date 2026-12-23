@@ -30,11 +30,32 @@ function bootPlayPage() {
   const params = new URLSearchParams(window.location.search);
   let currentStageId = Math.max(1, Math.min(5, Number(params.get("world")) || 1));
 
+  const playAppEl = document.getElementById("playApp");
   const worldTabsEl = document.getElementById("worldTabs");
   const kycOverlay = document.getElementById("kycOverlay");
   const holdOverlay = document.getElementById("holdOverlay");
   const clearOverlay = document.getElementById("clearOverlay");
   const controlsHint = document.getElementById("controlsHint");
+
+  function syncViewportVars() {
+    const vv = window.visualViewport;
+    const vw = Math.round(vv ? vv.width : window.innerWidth);
+    const vh = Math.round(vv ? vv.height : window.innerHeight);
+    document.documentElement.style.setProperty("--vp-w", `${vw}px`);
+    document.documentElement.style.setProperty("--vp-h", `${vh}px`);
+  }
+  syncViewportVars();
+  window.addEventListener("resize", syncViewportVars);
+  window.addEventListener("orientationchange", () => setTimeout(syncViewportVars, 80));
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", syncViewportVars);
+  }
+
+  function setMode(nextMode) {
+    mode = nextMode;
+    if (playAppEl) playAppEl.classList.toggle("overlay-active", nextMode !== "playing");
+    if (nextMode !== "playing") releaseAllControls();
+  }
 
   const STAGE_DEFAULT_TPL = ["restricted", "disabled", "gform", "fin", "restricted"];
   let game = null;
@@ -49,6 +70,8 @@ function bootPlayPage() {
 
   const keys = new Set();
   const touchState = { left: false, right: false, jump: false };
+  let dpadTouchId = null;
+  let jumpTouchId = null;
   let prev = { left: false, right: false, up: false, jump: false };
 
   function clearKycTimers() {
@@ -128,8 +151,7 @@ function bootPlayPage() {
   function showAccountHoldOverlay(info) {
     clearKycTimers();
     pendingKycInfo = info;
-    mode = "hold";
-    keys.clear();
+    setMode("hold");
     kycOverlay.classList.add("hidden");
     const isZh = state.lang === "zh";
 
@@ -156,8 +178,7 @@ function bootPlayPage() {
     clearKycTimers();
     pendingKycInfo = info;
     holdOverlay.classList.add("hidden");
-    mode = "kyc";
-    keys.clear();
+    setMode("kyc");
     const isZh = state.lang === "zh";
 
     kycOverlay.innerHTML = `
@@ -284,7 +305,7 @@ function bootPlayPage() {
     clearKycTimers();
     kycOverlay.classList.add("hidden");
     holdOverlay.classList.add("hidden");
-    mode = "clear";
+    setMode("clear");
     const meta = WORLDS_META[currentStageId - 1];
     const nextId = currentStageId < 5 ? currentStageId + 1 : 1;
     const isZh = state.lang === "zh";
@@ -355,7 +376,7 @@ function bootPlayPage() {
       if (result?.bannedByTrap && game) {
         burnedDollars += 200;
         clearOverlay.classList.add("hidden");
-        mode = "playing";
+        setMode("playing");
         game.resumeWithNewAccount(burnedDollars);
       } else {
         loadStage(currentStageId);
@@ -400,7 +421,7 @@ function bootPlayPage() {
     clearOverlay.classList.add("hidden");
     pendingKycInfo = null;
     game = createClaudeTrapStage(currentStageId, state.lang, burnedDollars);
-    mode = "playing";
+    setMode("playing");
     renderTabs();
   }
 
@@ -409,6 +430,8 @@ function bootPlayPage() {
 
   function releaseAllControls() {
     keys.clear();
+    dpadTouchId = null;
+    jumpTouchId = null;
     touchState.left = false;
     touchState.right = false;
     touchState.jump = false;
@@ -452,62 +475,162 @@ function bootPlayPage() {
   const rightBtn = document.querySelector('.pad-btn[data-act="right"]');
   const jumpBtn = document.querySelector('.pad-btn[data-act="jump"]');
 
-  // Smooth thumb-slide D-Pad (slide finger between Left & Right without lifting!)
+  // Block iOS Safari / WeChat WKWebView long-press selection, callout menu, & pinch zoom
+  const isEditable = (el) => el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA");
+  document.addEventListener("contextmenu", (e) => {
+    if (!isEditable(e.target)) e.preventDefault();
+  });
+  document.addEventListener("selectstart", (e) => {
+    if (!isEditable(e.target)) e.preventDefault();
+  });
+  document.addEventListener("dragstart", (e) => e.preventDefault());
+  document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
+  canvas.addEventListener(
+    "touchstart",
+    (e) => {
+      if (mode === "playing") {
+        e.preventDefault();
+        try { window.getSelection?.()?.removeAllRanges?.(); } catch (_) {}
+      }
+    },
+    { passive: false }
+  );
+  canvas.addEventListener(
+    "touchmove",
+    (e) => {
+      if (mode === "playing") e.preventDefault();
+    },
+    { passive: false }
+  );
+
+  const hasTouch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+
+  // Rock-solid multi-touch thumb-slide D-Pad (native TouchEvents on mobile + Pointer fallback on desktop)
   if (dpadGroup && leftBtn && rightBtn) {
-    let dpadPointerId = null;
+    let dpadMouseDown = false;
     const setDpadDir = (dir) => {
       touchState.left = dir === "left";
       touchState.right = dir === "right";
       leftBtn.classList.toggle("pressed", dir === "left");
       rightBtn.classList.toggle("pressed", dir === "right");
     };
-    const resolveDir = (e) => {
+    const resolveDir = (clientX, clientY) => {
       const lr = leftBtn.getBoundingClientRect();
       const rr = rightBtn.getBoundingClientRect();
       // In CSS 90deg forced-landscape, horizontal axis maps along screen Y!
       if (document.body.classList.contains("force-landscape")) {
         const midY = (lr.bottom + rr.top) / 2;
-        return e.clientY < midY ? "left" : "right";
+        return clientY < midY ? "left" : "right";
       }
       const midX = (lr.right + rr.left) / 2;
-      return e.clientX < midX ? "left" : "right";
+      return clientX < midX ? "left" : "right";
     };
-    dpadGroup.addEventListener("pointerdown", (e) => {
-      e.preventDefault();
-      dpadPointerId = e.pointerId;
-      try { dpadGroup.setPointerCapture(e.pointerId); } catch (_) {}
-      setDpadDir(resolveDir(e));
-    });
-    dpadGroup.addEventListener("pointermove", (e) => {
-      if (dpadPointerId !== e.pointerId) return;
-      e.preventDefault();
-      setDpadDir(resolveDir(e));
-    });
-    const endDpad = (e) => {
-      if (dpadPointerId !== null && e.pointerId !== dpadPointerId) return;
-      dpadPointerId = null;
-      setDpadDir(null);
+
+    const findTouch = (list, id) => {
+      for (let i = 0; i < list.length; i++) {
+        if (list[i].identifier === id) return list[i];
+      }
+      return null;
     };
-    dpadGroup.addEventListener("pointerup", endDpad);
-    dpadGroup.addEventListener("pointercancel", endDpad);
-    dpadGroup.addEventListener("lostpointercapture", endDpad);
+
+    dpadGroup.addEventListener(
+      "touchstart",
+      (e) => {
+        e.preventDefault();
+        try { window.getSelection?.()?.removeAllRanges?.(); } catch (_) {}
+        const t = e.changedTouches[0];
+        if (!t) return;
+        dpadTouchId = t.identifier;
+        setDpadDir(resolveDir(t.clientX, t.clientY));
+      },
+      { passive: false }
+    );
+    dpadGroup.addEventListener(
+      "touchmove",
+      (e) => {
+        e.preventDefault();
+        if (dpadTouchId === null) return;
+        const t = findTouch(e.touches, dpadTouchId);
+        if (t) setDpadDir(resolveDir(t.clientX, t.clientY));
+      },
+      { passive: false }
+    );
+    const endTouchDpad = (e) => {
+      e.preventDefault();
+      if (dpadTouchId === null) return;
+      if (findTouch(e.changedTouches, dpadTouchId)) {
+        dpadTouchId = null;
+        setDpadDir(null);
+      }
+    };
+    dpadGroup.addEventListener("touchend", endTouchDpad, { passive: false });
+    dpadGroup.addEventListener("touchcancel", endTouchDpad, { passive: false });
+
+    if (!hasTouch) {
+      dpadGroup.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        dpadMouseDown = true;
+        setDpadDir(resolveDir(e.clientX, e.clientY));
+      });
+      window.addEventListener("mousemove", (e) => {
+        if (!dpadMouseDown) return;
+        setDpadDir(resolveDir(e.clientX, e.clientY));
+      });
+      window.addEventListener("mouseup", () => {
+        if (!dpadMouseDown) return;
+        dpadMouseDown = false;
+        setDpadDir(null);
+      });
+    }
   }
 
   if (jumpBtn) {
-    const onJump = (e) => {
-      e.preventDefault();
-      touchState.jump = true;
-      jumpBtn.classList.add("pressed");
+    const setJump = (down) => {
+      touchState.jump = down;
+      jumpBtn.classList.toggle("pressed", down);
     };
-    const offJump = (e) => {
+    jumpBtn.addEventListener(
+      "touchstart",
+      (e) => {
+        e.preventDefault();
+        try { window.getSelection?.()?.removeAllRanges?.(); } catch (_) {}
+        const t = e.changedTouches[0];
+        if (!t) return;
+        jumpTouchId = t.identifier;
+        setJump(true);
+      },
+      { passive: false }
+    );
+    jumpBtn.addEventListener(
+      "touchmove",
+      (e) => {
+        e.preventDefault();
+      },
+      { passive: false }
+    );
+    const endTouchJump = (e) => {
       e.preventDefault();
-      touchState.jump = false;
-      jumpBtn.classList.remove("pressed");
+      if (jumpTouchId === null) return;
+      for (let i = 0; i < e.changedTouches.length; i++) {
+        if (e.changedTouches[i].identifier === jumpTouchId) {
+          jumpTouchId = null;
+          setJump(false);
+          break;
+        }
+      }
     };
-    jumpBtn.addEventListener("pointerdown", onJump);
-    jumpBtn.addEventListener("pointerup", offJump);
-    jumpBtn.addEventListener("pointerleave", offJump);
-    jumpBtn.addEventListener("pointercancel", offJump);
+    jumpBtn.addEventListener("touchend", endTouchJump, { passive: false });
+    jumpBtn.addEventListener("touchcancel", endTouchJump, { passive: false });
+
+    if (!hasTouch) {
+      jumpBtn.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        setJump(true);
+      });
+      window.addEventListener("mouseup", () => {
+        if (touchState.jump) setJump(false);
+      });
+    }
   }
 
   document.getElementById("restartBtn").addEventListener("click", () => loadStage(currentStageId));
@@ -530,9 +653,11 @@ function bootPlayPage() {
         // Fallback when browser blocks orientation lock (e.g. iOS Safari or Portrait Lock)
       }
       document.body.classList.add("force-landscape");
+      syncViewportVars();
     });
   }
   window.addEventListener("resize", () => {
+    syncViewportVars();
     if (window.innerWidth > window.innerHeight) {
       document.body.classList.remove("force-landscape");
     }
