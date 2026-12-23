@@ -2,7 +2,7 @@
 // NOCLAUDE.NET — Restrained Editorial Homepage Controller
 // =========================================================
 
-import { HOME_COPY, WORLDS_META, loadProgress, saveProgress } from "./i18n.js?v=20261223k";
+import { HOME_COPY, WORLDS_META, loadProgress, saveProgress } from "./i18n.js?v=20261223l";
 import { renderBanCertificate } from "./certificate.js?v=20261223k";
 import { renderBanScreen } from "./pixel/banscreens.js?v=20261223f";
 import { buildShareText, openXShare, copyShareText, copyCanvasPng, shareToXWithImage } from "./share.js?v=20261223k";
@@ -12,6 +12,12 @@ let activeArtifact = "disabled";
 let certTemplate = "disabled";
 let privacyClicks = 0;
 const survivalChecked = new Set();
+const forfeitureState = {
+  pool: "appeals", // "appeals" (356,000) | "all" (11,400,000)
+  paidPctAppeals: 50,
+  paidPctAll: 5,
+  price: 50
+};
 
 function getPath(obj, path) {
   return path.split(".").reduce((a, k) => (a ? a[k] : undefined), obj);
@@ -243,6 +249,7 @@ function render() {
   renderHypocrisy();
   renderSurvivalCalc();
   renderArtifactPreview(activeArtifact);
+  renderForfeitureCalc();
   renderPrivacyLedger();
 
   // Propagate active language (?lang=zh|en) onto every ./play.html link on the page
@@ -254,6 +261,145 @@ function render() {
       qs.set("lang", state.lang);
       a.setAttribute("href", `${base}?${qs.toString()}`);
     } catch (_) {}
+  });
+}
+
+function formatUsdCompact(dollars) {
+  if (dollars >= 1_000_000_000) return `$${(dollars / 1_000_000_000).toFixed(2)}B`;
+  if (dollars >= 1_000_000) return `$${(dollars / 1_000_000).toFixed(2)}M`;
+  if (dollars >= 1_000) return `$${Math.round(dollars / 1_000).toLocaleString("en-US")}K`;
+  return `$${Math.round(dollars).toLocaleString("en-US")}`;
+}
+
+function syncForfeitureUi(el) {
+  if (!el) return;
+  const isZh = state.lang === "zh";
+  const isAppeals = forfeitureState.pool === "appeals";
+  const baseCount = isAppeals ? 356_000 : 11_400_000;
+  const pct = isAppeals ? forfeitureState.paidPctAppeals : forfeitureState.paidPctAll;
+  const paidAccounts = Math.round((baseCount * pct) / 100);
+  const totalUsd = paidAccounts * forfeitureState.price;
+  const ultraEq = Math.round(totalUsd / 200);
+
+  el.querySelectorAll("[data-fpool]").forEach((b) => {
+    b.classList.toggle("active", b.dataset.fpool === forfeitureState.pool);
+  });
+  el.querySelectorAll("[data-ftier]").forEach((b) => {
+    b.classList.toggle("active", Number(b.dataset.ftier) === forfeitureState.price);
+  });
+
+  const slider = el.querySelector("#forfeitureSlider");
+  if (slider) {
+    slider.min = isAppeals ? "10" : "1";
+    slider.max = isAppeals ? "100" : "25";
+    slider.step = isAppeals ? "5" : "1";
+    slider.value = String(pct);
+  }
+  const minLbl = el.querySelector("#forfeitureMin");
+  const maxLbl = el.querySelector("#forfeitureMax");
+  if (minLbl) minLbl.textContent = isAppeals ? "10%" : "1%";
+  if (maxLbl) maxLbl.textContent = isAppeals ? "100%" : "25%";
+
+  const pctOut = el.querySelector("#forfeiturePctOut");
+  if (pctOut) {
+    pctOut.textContent = isZh
+      ? `${pct}% -> 约 ${paidAccounts.toLocaleString("en-US")} 个假设付费账号`
+      : `${pct}% -> ~${paidAccounts.toLocaleString("en-US")} assumed paid accounts`;
+  }
+  const amountEl = el.querySelector("#forfeitureTotalUsd");
+  if (amountEl) amountEl.textContent = formatUsdCompact(totalUsd);
+
+  const formulaEl = el.querySelector("#forfeitureFormula");
+  if (formulaEl) {
+    const baseTxt = isAppeals ? "356,000" : "11,400,000";
+    formulaEl.textContent = isZh
+      ? `${baseTxt} × ${pct}% × $${forfeitureState.price}/月  ·  折合约 ${ultraEq.toLocaleString("en-US")} 份 Ultra ($200) 月费`
+      : `${baseTxt} × ${pct}% × $${forfeitureState.price}/mo  ·  ≈ ${ultraEq.toLocaleString("en-US")} Ultra ($200) subscriptions`;
+  }
+}
+
+function renderForfeitureCalc() {
+  const el = document.getElementById("forfeitureCalc");
+  const f = HOME_COPY[state.lang]?.evidence?.forfeiture;
+  if (!el || !f) return;
+
+  el.innerHTML = `
+    <div class="privacy-head">
+      <h3>${f.title}</h3>
+      <span class="mono">${f.tag}</span>
+    </div>
+
+    <div class="forfeiture-split">
+      <div class="forfeiture-controls">
+        <div class="forf-group">
+          <div class="forf-label mono">${f.poolLabel}</div>
+          <div class="forf-pool-grid">
+            <button type="button" class="forf-pool-btn" data-fpool="appeals">
+              <strong>${f.poolAppeals}</strong>
+              <span>${f.poolAppealsSub}</span>
+            </button>
+            <button type="button" class="forf-pool-btn" data-fpool="all">
+              <strong>${f.poolAll}</strong>
+              <span>${f.poolAllSub}</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="forf-group">
+          <div class="forf-slider-head">
+            <label class="forf-label mono" for="forfeitureSlider">${f.paidLabel}</label>
+            <span class="forf-pct-readout mono" id="forfeiturePctOut"></span>
+          </div>
+          <input type="range" class="forf-slider" id="forfeitureSlider" min="10" max="100" step="5" value="50" />
+          <div class="forf-slider-scale mono"><span id="forfeitureMin">10%</span><span id="forfeitureMax">100%</span></div>
+        </div>
+
+        <div class="forf-group">
+          <div class="forf-label mono">${f.tierLabel}</div>
+          <div class="forf-tier-row">
+            ${f.tiers
+              .map(
+                (t) => `<button type="button" class="forf-tier-btn mono" data-ftier="${t.price}">${t.label}</button>`
+              )
+              .join("")}
+          </div>
+        </div>
+      </div>
+
+      <aside class="forfeiture-receipt">
+        <div class="forf-rec-top mono">
+          <span>${f.receiptKicker}</span>
+          <span class="forf-rec-status">${f.receiptStatus}</span>
+        </div>
+        <div class="forf-total" id="forfeitureTotalUsd">$8.90M</div>
+        <div class="forf-formula mono" id="forfeitureFormula"></div>
+        <p class="forf-commentary">${f.commentary}</p>
+        <p class="forf-disclaimer mono">${f.disclaimer}</p>
+      </aside>
+    </div>
+  `;
+
+  syncForfeitureUi(el);
+
+  el.querySelectorAll("[data-fpool]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      forfeitureState.pool = btn.dataset.fpool;
+      syncForfeitureUi(el);
+    });
+  });
+
+  el.querySelectorAll("[data-ftier]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      forfeitureState.price = Number(btn.dataset.ftier);
+      syncForfeitureUi(el);
+    });
+  });
+
+  el.querySelector("#forfeitureSlider")?.addEventListener("input", (e) => {
+    const val = Number(e.target.value);
+    if (forfeitureState.pool === "appeals") forfeitureState.paidPctAppeals = val;
+    else forfeitureState.paidPctAll = val;
+    syncForfeitureUi(el);
   });
 }
 

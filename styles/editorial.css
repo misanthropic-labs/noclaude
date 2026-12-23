@@ -931,6 +931,243 @@ code {
   margin: 0 0 14px;
 }
 
+/* Undisclosed Non-Refunded Subscription Estimator (Hypothetical Satirical Ledger) */
+.forfeiture-ledger {
+  margin-top: 64px;
+  padding-top: 40px;
+  border-top: 1px solid #c5bda9;
+}
+
+.forfeiture-split {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 32px;
+  align-items: stretch;
+}
+
+.forfeiture-controls {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.forf-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.forf-label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+  text-transform: uppercase;
+}
+
+.forf-pool-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.forf-pool-btn {
+  text-align: left;
+  padding: 12px 14px;
+  background: transparent;
+  border: 1px solid var(--rule);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.forf-pool-btn strong {
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.forf-pool-btn span {
+  font-size: 11.5px;
+  color: var(--ink-3);
+  line-height: 1.4;
+}
+
+.forf-pool-btn:hover {
+  border-color: var(--ink-2);
+}
+
+.forf-pool-btn.active {
+  background: var(--obsidian);
+  border-color: var(--obsidian);
+}
+
+.forf-pool-btn.active strong {
+  color: var(--dark-ink);
+}
+
+.forf-pool-btn.active span {
+  color: var(--dark-ink-3);
+}
+
+.forf-slider-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.forf-pct-readout {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.forf-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: #cfc7b4;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+  margin: 4px 0;
+}
+
+.forf-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--paper);
+  box-shadow: 0 1px 4px rgba(20, 20, 19, 0.35);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.forf-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+.forf-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--paper);
+  box-shadow: 0 1px 4px rgba(20, 20, 19, 0.35);
+  cursor: pointer;
+}
+
+.forf-slider-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--ink-3);
+}
+
+.forf-tier-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.forf-tier-btn {
+  padding: 9px 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+  background: transparent;
+  border: 1px solid var(--rule);
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+
+.forf-tier-btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.forf-tier-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.forfeiture-receipt {
+  background: var(--obsidian);
+  color: var(--dark-ink);
+  border-top: 3px solid var(--accent);
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.forf-rec-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--obsidian-rule);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--dark-ink-3);
+}
+
+.forf-rec-status {
+  color: var(--accent-light);
+  font-weight: 600;
+}
+
+.forf-total {
+  font-family: var(--serif);
+  font-size: clamp(42px, 5vw, 58px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--accent-light);
+  margin-top: 2px;
+}
+
+.forf-formula {
+  font-size: 11.5px;
+  color: var(--dark-ink-2);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--obsidian-rule);
+}
+
+.forf-commentary {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.68;
+  color: var(--dark-ink-2);
+}
+
+.forf-commentary strong {
+  color: var(--dark-ink);
+}
+
+.forf-disclaimer {
+  margin: 4px 0 0;
+  font-size: 10.5px;
+  line-height: 1.6;
+  color: var(--dark-ink-3);
+}
+
 /* Subordinate Dossier: 2026.12.10 Privacy Opt-Out Catch-22 & v2.1.88 Leaks */
 .privacy-ledger {
   margin-top: 64px;
@@ -1533,6 +1770,7 @@ code {
 @media (max-width: 960px) {
   .hero-spread,
   .evidence-hub,
+  .forfeiture-split,
   .privacy-split,
   .voice-lead-spread {
     grid-template-columns: 1fr;
@@ -1645,9 +1883,20 @@ code {
   .surv-time {
     font-size: 32px;
   }
+  .forfeiture-ledger,
   .privacy-ledger {
     margin-top: 44px;
     padding-top: 28px;
+  }
+  .forfeiture-controls,
+  .forfeiture-receipt {
+    padding: 18px;
+  }
+  .forf-pool-grid {
+    grid-template-columns: 1fr;
+  }
+  .forf-tier-row {
+    grid-template-columns: repeat(2, 1fr);
   }
   .privacy-head {
     flex-direction: column;

@@ -236,6 +236,27 @@ export const HOME_COPY = {
           { time: "最终决定", refund: "$0.00", reason: "工单已关闭，不予复核", verdict: "已达成「满级冤种」成就：钱扣了、脸扫了、客服退出对话了。点下方提交申诉体验经典流程。" }
         ]
       },
+      forfeiture: {
+        tag: "HYPOTHETICAL MODEL · H1 2026 BASELINE · PAID SPLIT UNDISCLOSED",
+        title: "透明报告唯独漏了一栏：半年到底没退多少钱？",
+        poolLabel: "01 / 官方公开统计基数（2026 上半年 Transparency Hub）",
+        poolAppeals: "356,000 份被拒申诉",
+        poolAppealsSub: "398k 申诉 − 42k 翻案（最保守口径）",
+        poolAll: "11.4M 全部封禁账号",
+        poolAllSub: "含未申诉或被工单劝退的账号",
+        paidLabel: "02 / 你猜里面有多少比例是付费用户？（官方拒不披露）",
+        tierLabel: "03 / 假设平均单号订阅档位（仅按单月计）",
+        tiers: [
+          { price: 20, label: "Pro · $20" },
+          { price: 50, label: "混合 · $50" },
+          { price: 100, label: "Max · $100" },
+          { price: 200, label: "Ultra · $200" }
+        ],
+        receiptKicker: "2026 上半年估算「AI 安全公益留存」",
+        receiptStatus: "退款：$0.00",
+        commentary: "Anthropic 在透明报告里大方公布了 <strong>11.4M</strong> 次封禁和 <strong>356,000</strong> 份被拒申诉，却恰好忘了公布其中有多少是付费用户、以及一共留存了多少未退订阅费——只好请你亲自拉滑块，帮这家「公益公司」把账算明白。以上仅按单月费粗算，尚未计入年付套餐、API 预充余额，以及被封后换卡再买新号的二次贡献。",
+        disclaimer: "注：本试算器为基于公开统计基数的互动假设模型与讽刺评论，不构成财务审计或事实指控；官方未披露付费占比与实际留存金额。原始基数来源：anthropic.com/transparency/system-trust-reporting（2026 上半年）。"
+      },
       privacy: {
         tag: "PRIVACY POLICY · DEC 10, 2026 & v2.1.88",
         title: "你可以关闭训练开关，但风控标记照样留存",
@@ -459,6 +480,27 @@ export const HOME_COPY = {
           { time: "ID -> BANNED", refund: "$0.00", reason: "Verified -> Permanently disabled", verdict: "Congrats — 100% verified! Biometrics on file, risk score kept 7 years, account permanently nuked." },
           { time: "CASE CLOSED", refund: "$0.00", reason: "Final decision, no appeals", verdict: "Full speedrun complete: card billed, face scanned, bot closed the chat. Hit the button below to appeal anyway." }
         ]
+      },
+      forfeiture: {
+        tag: "HYPOTHETICAL MODEL · H1 2026 BASELINE · PAID SPLIT UNDISCLOSED",
+        title: "The one column Transparency Hub forgot: how much stayed unrefunded?",
+        poolLabel: "01 / Official H1 2026 Baseline (Transparency Hub)",
+        poolAppeals: "356,000 Denied Appeals",
+        poolAppealsSub: "398k appeals − 42k overturned (conservative)",
+        poolAll: "11.4M Total Banned",
+        poolAllSub: "Includes users who never bothered appealing",
+        paidLabel: "02 / Guess what share were paying customers (officially undisclosed)",
+        tierLabel: "03 / Assumed average monthly tier (1 month per account)",
+        tiers: [
+          { price: 20, label: "Pro · $20" },
+          { price: 50, label: "Blend · $50" },
+          { price: 100, label: "Max · $100" },
+          { price: 200, label: "Ultra · $200" }
+        ],
+        receiptKicker: "H1 2026 · \"AI SAFETY\" CONTRIBUTIONS",
+        receiptStatus: "REFUNDED: $0.00",
+        commentary: "Anthropic's Transparency Hub proudly published <strong>11.4M</strong> bans and <strong>356,000</strong> denied appeals — yet somehow forgot to publish how many were paying subscribers or how much went unrefunded. Grab the sliders and do the Public Benefit accounting yourself. Single-month fee only; excludes annual plans, prepaid API credits, and rage-buying a second account.",
+        disclaimer: "Note: Illustrative user-driven hypothetical model for satirical commentary, not an audit or factual claim of actual revenue retained. Official paid-vs-free split is undisclosed. Baseline counts: Anthropic Transparency Hub (H1 2026)."
       },
       privacy: {
         tag: "PRIVACY POLICY · DEC 10, 2026 & v2.1.88",
