@@ -66,9 +66,16 @@
   transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
 }
 
-.dock-btn:hover {
-  border-color: #e6e0d5;
-  color: #fff;
+@media (hover: hover) and (pointer: fine) {
+  .dock-btn:hover {
+    border-color: #e6e0d5;
+    color: #fff;
+  }
+}
+
+.dock-btn:active {
+  opacity: 0.85;
+  transform: scale(0.98);
 }
 
 .dock-btn.primary {
@@ -77,9 +84,17 @@
   color: #faf6ee;
 }
 
-.dock-btn.primary:hover {
+@media (hover: hover) and (pointer: fine) {
+  .dock-btn.primary:hover {
+    background: #b0431f;
+    border-color: #b0431f;
+  }
+}
+
+.dock-btn.primary:active {
   background: #b0431f;
   border-color: #b0431f;
+  transform: scale(0.98);
 }
 
 /* ---------- Full-Frame App Shell Base ---------- */
@@ -224,7 +239,14 @@
   cursor: pointer;
 }
 
-.ban-tos-btn:hover {
+@media (hover: hover) and (pointer: fine) {
+  .ban-tos-btn:hover {
+    background: #b0431f;
+    border-color: #b0431f;
+  }
+}
+
+.ban-tos-btn:active {
   background: #b0431f;
   border-color: #b0431f;
 }
@@ -241,8 +263,15 @@
   cursor: pointer;
 }
 
-.ban-ghost-btn:hover {
-  border-color: #d7d0c4;
+@media (hover: hover) and (pointer: fine) {
+  .ban-ghost-btn:hover {
+    border-color: #d7d0c4;
+    color: #fff;
+  }
+}
+
+.ban-ghost-btn:active {
+  background: rgba(243, 239, 230, 0.08);
   color: #fff;
 }
 
@@ -433,7 +462,13 @@
   cursor: pointer;
 }
 
-.kyc-demo-btn:hover {
+@media (hover: hover) and (pointer: fine) {
+  .kyc-demo-btn:hover {
+    background: #c85028;
+  }
+}
+
+.kyc-demo-btn:active {
   background: #c85028;
 }
 
@@ -717,7 +752,7 @@
   color: #5f6368;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 720px) and (orientation: portrait) {
   body:not(.force-landscape) .kyc-split-frame,
   body:not(.force-landscape) .fin-grid,
   body:not(.force-landscape) .restricted-ledger {
@@ -752,30 +787,37 @@
 /* Compact landscape Ban Screens (both native landscape phone & CSS forced-landscape) */
 @media (max-height: 540px) and (orientation: landscape) {
   .app-topbar {
-    height: 36px;
-    padding: 0 14px;
+    height: 34px;
+    padding: 0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left));
   }
   .app-body-center {
-    padding: 12px 16px;
+    padding: 8px max(24px, env(safe-area-inset-right)) 10px max(24px, env(safe-area-inset-left));
   }
   .ban-center h2,
   .restricted-doc h2 {
-    font-size: 22px;
-    margin-bottom: 8px;
+    font-size: 20px;
+    margin-bottom: 6px;
   }
   .ban-center p,
   .restricted-lead,
   .restricted-sub {
-    font-size: 12.5px;
-    margin-bottom: 10px;
+    font-size: 12px;
+    line-height: 1.48;
+    margin-bottom: 8px;
   }
   .ban-trigger-callout {
-    margin: 0 auto 10px;
-    padding: 6px 10px;
-    font-size: 11px;
+    margin: 0 auto 8px;
+    padding: 5px 10px;
+    font-size: 10.5px;
+  }
+  .ban-tos-btn,
+  .ban-ghost-btn,
+  .ban-disabled-btn {
+    padding: 6px 13px;
+    font-size: 12px;
   }
   .ban-dock {
-    padding: 6px 14px;
+    padding: 6px max(20px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
     gap: 6px 10px;
   }
   .ban-dock-note {
@@ -821,6 +863,193 @@
   .ban-parody-tag {
     margin-top: 6px;
     font-size: 9px;
+  }
+}
+
+/* Ultra-short iOS Safari landscape (when top address + tab bar stay open, ~260-360px tall) */
+@media (max-height: 360px) and (orientation: landscape) {
+  .app-topbar {
+    height: 30px;
+  }
+  .ban-brand {
+    font-size: 13px;
+  }
+  .ban-brand svg {
+    width: 17px;
+    height: 17px;
+  }
+  .app-topbar-meta {
+    font-size: 9.5px;
+  }
+  .app-body-center {
+    padding: 6px max(24px, env(safe-area-inset-right)) 6px max(24px, env(safe-area-inset-left));
+  }
+  .app-eyebrow {
+    font-size: 9px;
+    margin-bottom: 3px;
+  }
+  .ban-center h2,
+  .restricted-doc h2 {
+    font-size: 18px;
+    line-height: 1.15;
+    margin-bottom: 4px;
+  }
+  .ban-trigger-callout {
+    padding: 3px 10px;
+    font-size: 10px;
+    margin-bottom: 5px;
+  }
+  .ban-center p,
+  .restricted-lead,
+  .restricted-sub {
+    font-size: 11px;
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+  .restricted-ledger {
+    padding: 6px 0;
+    margin-bottom: 8px;
+    gap: 10px;
+  }
+  .rl-item span {
+    font-size: 9px;
+    margin-bottom: 2px;
+  }
+  .rl-item strong {
+    font-size: 11px;
+  }
+  .ban-btn-row {
+    gap: 8px;
+  }
+  .ban-tos-btn,
+  .ban-ghost-btn,
+  .ban-disabled-btn {
+    padding: 5px 12px;
+    font-size: 11px;
+  }
+  .ban-parody-tag {
+    margin-top: 4px;
+    font-size: 8.5px;
+  }
+  .kyc-pane-bar {
+    padding: 4px 10px;
+    font-size: 9px;
+  }
+  .kyc-pane-body {
+    padding: 6px 10px;
+    gap: 4px;
+  }
+  .face-scanner {
+    width: 64px;
+    height: 72px;
+  }
+  .face-scanner svg {
+    width: 58px;
+    height: 66px;
+  }
+  .kyc-pane-body h4 {
+    font-size: 15px;
+  }
+  .kyc-step-status {
+    font-size: 11px;
+  }
+  .kyc-step-sub {
+    font-size: 10.5px;
+    line-height: 1.35;
+  }
+  .kyc-ledger {
+    margin-top: 4px;
+  }
+  .kyc-ledger > div {
+    padding: 3px 0;
+    font-size: 10px;
+  }
+  .fin-login-card,
+  .fin-agent-mail {
+    padding: 10px 14px;
+    gap: 6px;
+    font-size: 11px;
+  }
+  .fin-google-btn,
+  .fin-email-input {
+    padding: 5px 8px;
+    font-size: 10.5px;
+  }
+  .fin-pink-error {
+    padding: 6px 9px;
+    font-size: 10.5px;
+    line-height: 1.4;
+  }
+  .fin-mail-head {
+    padding-bottom: 6px;
+    margin-bottom: 6px;
+  }
+  .fin-agent-mail p {
+    line-height: 1.45;
+  }
+  .ban-google-form {
+    padding: 8px max(24px, env(safe-area-inset-right)) 8px max(24px, env(safe-area-inset-left));
+  }
+  .gform-sheet {
+    gap: 6px;
+  }
+  .gform-banner {
+    height: 36px;
+    padding: 0 14px;
+  }
+  .gform-logo {
+    font-size: 13px;
+  }
+  .gform-logo svg {
+    width: 18px;
+    height: 18px;
+  }
+  .gform-card {
+    padding: 10px 14px;
+  }
+  .gform-card h2 {
+    font-size: 15px;
+    margin: 4px 0 6px;
+  }
+  .gform-card p {
+    font-size: 11px;
+    line-height: 1.42;
+    margin-bottom: 6px;
+  }
+  .gform-footer {
+    font-size: 9.5px;
+    line-height: 1.4;
+  }
+  .ban-dock {
+    padding: 5px max(20px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+    flex-wrap: nowrap;
+  }
+  .ban-dock-note {
+    font-size: 9.5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+  .ban-dock-actions {
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .dock-btn {
+    height: 26px;
+    padding: 0 9px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 720px) and (max-height: 360px) and (orientation: landscape) {
+  .ban-dock {
+    justify-content: center;
+  }
+  .ban-dock-note {
+    display: none;
   }
 }
 

@@ -70,6 +70,7 @@ function bootPlayPage() {
 
   const keys = new Set();
   const touchState = { left: false, right: false, jump: false };
+  let jumpQueued = false;
   let dpadTouchId = null;
   let jumpTouchId = null;
   let prev = { left: false, right: false, up: false, jump: false };
@@ -432,6 +433,7 @@ function bootPlayPage() {
     keys.clear();
     dpadTouchId = null;
     jumpTouchId = null;
+    jumpQueued = false;
     touchState.left = false;
     touchState.right = false;
     touchState.jump = false;
@@ -559,8 +561,15 @@ function bootPlayPage() {
       e.preventDefault();
       if (dpadTouchId === null) return;
       if (findTouch(e.changedTouches, dpadTouchId)) {
-        dpadTouchId = null;
-        setDpadDir(null);
+        // If another thumb is still down on the D-pad, hand off cleanly instead of stopping dead
+        const fallback = e.targetTouches && e.targetTouches.length > 0 ? e.targetTouches[0] : null;
+        if (fallback) {
+          dpadTouchId = fallback.identifier;
+          setDpadDir(resolveDir(fallback.clientX, fallback.clientY));
+        } else {
+          dpadTouchId = null;
+          setDpadDir(null);
+        }
       }
     };
     dpadGroup.addEventListener("touchend", endTouchDpad, { passive: false });
@@ -587,6 +596,7 @@ function bootPlayPage() {
   if (jumpBtn) {
     const setJump = (down) => {
       touchState.jump = down;
+      if (down) jumpQueued = true;
       jumpBtn.classList.toggle("pressed", down);
     };
     jumpBtn.addEventListener(
@@ -822,7 +832,7 @@ function bootPlayPage() {
       const left = keys.has("ArrowLeft") || keys.has("KeyA") || touchState.left;
       const right = keys.has("ArrowRight") || keys.has("KeyD") || touchState.right;
       const up = keys.has("ArrowUp") || keys.has("KeyW");
-      const jump = keys.has("Space") || keys.has("KeyZ") || keys.has("Enter") || touchState.jump || up;
+      const jump = keys.has("Space") || keys.has("KeyZ") || keys.has("Enter") || touchState.jump || jumpQueued || up;
 
       const input = {
         left,
@@ -830,8 +840,9 @@ function bootPlayPage() {
         up,
         upJust: up && !prev.up,
         jumpHeld: jump,
-        jumpJust: jump && !prev.jump
+        jumpJust: (jump && !prev.jump) || jumpQueued
       };
+      jumpQueued = false;
       prev = { left, right, up, jump };
 
       game.update(dt, input, {

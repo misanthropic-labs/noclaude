@@ -50,6 +50,7 @@ body {
   background: var(--paper);
   overscroll-behavior: none;
   overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .mono {
@@ -182,8 +183,15 @@ code {
   transition: background 0.15s ease;
 }
 
-.nav-play:hover {
-  background: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .nav-play:hover {
+    background: var(--accent);
+  }
+}
+
+.nav-play:active {
+  opacity: 0.86;
+  transform: scale(0.97);
 }
 
 .nav-github {
@@ -195,7 +203,13 @@ code {
   transition: color 0.15s ease;
 }
 
-.nav-github:hover {
+@media (hover: hover) and (pointer: fine) {
+  .nav-github:hover {
+    color: var(--accent);
+  }
+}
+
+.nav-github:active {
   color: var(--accent);
 }
 
@@ -209,7 +223,13 @@ code {
   cursor: pointer;
 }
 
-.lang-switch:hover {
+@media (hover: hover) and (pointer: fine) {
+  .lang-switch:hover {
+    color: var(--ink);
+  }
+}
+
+.lang-switch:active {
   color: var(--ink);
 }
 
@@ -387,9 +407,16 @@ code {
   transition: background 0.15s ease, border-color 0.15s ease;
 }
 
-.btn-solid:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .btn-solid:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+}
+
+.btn-solid:active {
+  opacity: 0.88;
+  transform: scale(0.98);
 }
 
 .btn-solid.btn-sm {
@@ -410,13 +437,22 @@ code {
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
 }
 
-.btn-light:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+@media (hover: hover) and (pointer: fine) {
+  .btn-light:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+}
+
+.btn-light:active {
+  background: #e2dcd0;
+  border-color: #e2dcd0;
+  color: var(--obsidian);
+  transform: scale(0.98);
 }
 
 .btn-light.btn-sm {
@@ -437,9 +473,16 @@ code {
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 
-.btn-text:hover {
-  color: var(--ink);
-  border-color: var(--ink);
+@media (hover: hover) and (pointer: fine) {
+  .btn-text:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+}
+
+.btn-text:active {
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 .btn-ghost-dark {
@@ -453,8 +496,16 @@ code {
   transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
 }
 
-.btn-ghost-dark:hover {
-  border-color: var(--accent-light);
+@media (hover: hover) and (pointer: fine) {
+  .btn-ghost-dark:hover {
+    border-color: var(--accent-light);
+    color: var(--dark-ink);
+  }
+}
+
+.btn-ghost-dark:active {
+  background: rgba(243, 239, 230, 0.08);
+  border-color: var(--dark-ink-2);
   color: var(--dark-ink);
 }
 
@@ -534,8 +585,10 @@ code {
   transition: background 0.16s ease;
 }
 
-.hyp-cell:hover {
-  background: var(--obsidian-2);
+@media (hover: hover) and (pointer: fine) {
+  .hyp-cell:hover {
+    background: var(--obsidian-2);
+  }
 }
 
 .hyp-cell-top {
@@ -629,9 +682,8 @@ code {
   transition: background 0.16s ease, color 0.16s ease;
 }
 
-.world-row:hover {
-  background: var(--obsidian);
-  color: var(--dark-ink);
+.world-row:active {
+  background: var(--paper-hover);
 }
 
 .world-num {
@@ -640,10 +692,6 @@ code {
   line-height: 1;
   color: var(--ink-3);
   transition: color 0.16s ease;
-}
-
-.world-row:hover .world-num {
-  color: var(--accent-light);
 }
 
 .world-role {
@@ -672,14 +720,6 @@ code {
   transition: color 0.16s ease;
 }
 
-.world-row:hover .world-sub {
-  color: var(--dark-ink-2);
-}
-
-.world-row:hover em.hl {
-  color: var(--accent-light);
-}
-
 .world-action {
   display: inline-flex;
   align-items: center;
@@ -692,17 +732,31 @@ code {
   transition: color 0.16s ease;
 }
 
-.world-row:hover .world-action {
-  color: var(--accent-light);
-}
-
 .cleared-mark {
   color: var(--accent);
   font-weight: 600;
 }
 
-.world-row:hover .cleared-mark {
-  color: var(--accent-light);
+@media (hover: hover) and (pointer: fine) {
+  .world-row:hover {
+    background: var(--obsidian);
+    color: var(--dark-ink);
+  }
+  .world-row:hover .world-num {
+    color: var(--accent-light);
+  }
+  .world-row:hover .world-sub {
+    color: var(--dark-ink-2);
+  }
+  .world-row:hover em.hl {
+    color: var(--accent-light);
+  }
+  .world-row:hover .world-action {
+    color: var(--accent-light);
+  }
+  .world-row:hover .cleared-mark {
+    color: var(--accent-light);
+  }
 }
 
 /* ---------- BAND 3: STONE EVIDENCE & SELF-TEST HUB ---------- */
@@ -997,8 +1051,14 @@ code {
   line-height: 1.4;
 }
 
-.forf-pool-btn:hover {
-  border-color: var(--ink-2);
+@media (hover: hover) and (pointer: fine) {
+  .forf-pool-btn:hover {
+    border-color: var(--ink-2);
+  }
+}
+
+.forf-pool-btn:active {
+  opacity: 0.88;
 }
 
 .forf-pool-btn.active {
@@ -1092,9 +1152,15 @@ code {
   white-space: nowrap;
 }
 
-.forf-tier-btn:hover {
-  border-color: var(--ink);
-  color: var(--ink);
+@media (hover: hover) and (pointer: fine) {
+  .forf-tier-btn:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+}
+
+.forf-tier-btn:active {
+  opacity: 0.86;
 }
 
 .forf-tier-btn.active {
@@ -1743,9 +1809,16 @@ code {
   transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
 }
 
-.btn-outline:hover {
+@media (hover: hover) and (pointer: fine) {
+  .btn-outline:hover {
+    border-color: var(--ink);
+    background: rgba(20, 20, 19, 0.04);
+  }
+}
+
+.btn-outline:active {
+  background: rgba(20, 20, 19, 0.08);
   border-color: var(--ink);
-  background: rgba(20, 20, 19, 0.04);
 }
 
 .share-bar {

@@ -113,8 +113,14 @@ body {
   transition: color 0.14s ease;
 }
 
-.back-link:hover {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .back-link:hover {
+    color: var(--accent);
+  }
+}
+
+.back-link:active {
+  opacity: 0.8;
 }
 
 .bar-sep {
@@ -140,9 +146,11 @@ body {
   transition: all 0.12s ease;
 }
 
-.world-tab:hover {
-  color: var(--ink);
-  border-color: var(--chrome-rule);
+@media (hover: hover) and (pointer: fine) {
+  .world-tab:hover {
+    color: var(--ink);
+    border-color: var(--chrome-rule);
+  }
 }
 
 .world-tab.active {
@@ -171,9 +179,15 @@ body {
   transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
 }
 
-.bar-btn:hover {
-  color: var(--ink);
-  border-color: #4a4740;
+@media (hover: hover) and (pointer: fine) {
+  .bar-btn:hover {
+    color: var(--ink);
+    border-color: #4a4740;
+  }
+}
+
+.bar-btn:active {
+  opacity: 0.82;
 }
 
 .bar-icon-link {
@@ -190,9 +204,15 @@ body {
   color: #fff;
 }
 
-.bar-btn.accent:hover {
-  background: #c2512c;
-  border-color: #c2512c;
+@media (hover: hover) and (pointer: fine) {
+  .bar-btn.accent:hover {
+    background: #c2512c;
+    border-color: #c2512c;
+  }
+}
+
+.bar-btn.accent:active {
+  opacity: 0.85;
 }
 
 /* ---------- Centered Gallery 16:9 Stage ---------- */
@@ -270,7 +290,14 @@ body {
   justify-content: center;
 }
 
-.kyc-close-btn:hover {
+@media (hover: hover) and (pointer: fine) {
+  .kyc-close-btn:hover {
+    background: #ece7dc;
+    color: #141413;
+  }
+}
+
+.kyc-close-btn:active {
   background: #ece7dc;
   color: #141413;
 }
@@ -358,8 +385,14 @@ body {
   transition: background 0.15s ease;
 }
 
-.kyc-submit-btn:hover {
-  background: #2b2926;
+@media (hover: hover) and (pointer: fine) {
+  .kyc-submit-btn:hover {
+    background: #2b2926;
+  }
+}
+
+.kyc-submit-btn:active {
+  opacity: 0.86;
 }
 
 .kyc-footnote {
@@ -535,9 +568,11 @@ body {
   border-color: #d8d1c2;
 }
 
-.modal-top .bar-btn:hover {
-  color: #141413;
-  border-color: #141413;
+@media (hover: hover) and (pointer: fine) {
+  .modal-top .bar-btn:hover {
+    color: #141413;
+    border-color: #141413;
+  }
 }
 
 .cert-templates {
@@ -603,9 +638,15 @@ body {
   background: transparent;
 }
 
-.bar-btn.modal-outline:hover {
-  border-color: #141413;
-  background: rgba(20, 20, 19, 0.04);
+@media (hover: hover) and (pointer: fine) {
+  .bar-btn.modal-outline:hover {
+    border-color: #141413;
+    background: rgba(20, 20, 19, 0.04);
+  }
+}
+
+.bar-btn.modal-outline:active {
+  background: rgba(20, 20, 19, 0.08);
 }
 
 .share-bar {
@@ -777,7 +818,7 @@ body.force-landscape #certCanvas {
     z-index: 12;
     background: #1a1613;
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    padding: 0 max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
+    padding: 0 max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left));
   }
   .bar-left,
   .bar-right {
@@ -841,7 +882,7 @@ body.force-landscape #certCanvas {
     height: auto;
     background: transparent;
     border: none;
-    padding: 0 max(18px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+    padding: 0 max(22px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
     pointer-events: none;
     z-index: 12;
     touch-action: none;
@@ -941,6 +982,37 @@ body.force-landscape #certCanvas {
     width: auto;
     max-width: 100%;
     margin: 0 auto;
+  }
+}
+
+/* Extra-short mobile Safari landscape (when address + tab bar stay open, ~260-340px tall) */
+@media (max-height: 360px) and (orientation: landscape) {
+  .game-bar {
+    height: 30px;
+  }
+  .game-screen-box {
+    width: min(100%, calc((var(--vp-h, 100dvh) - 30px) * 16 / 9));
+  }
+  .pad-btn.dir-btn {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+  }
+  .pad-btn.jump-btn {
+    width: 54px;
+    height: 54px;
+    min-width: 54px;
+  }
+  .kyc-card {
+    padding: 12px 16px;
+  }
+  .kyc-face-oval {
+    width: 88px;
+    height: 100px;
+  }
+  .kyc-face-oval svg {
+    width: 82px;
+    height: 94px;
   }
 }
 
