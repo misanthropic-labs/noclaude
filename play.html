@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1c1815" />
+  <title>NoClaude.net — "AI Safety" Obstacle Course</title>
+  <meta name="description" content="Walk 5 deceptive workspace trap stages as an AI Researcher, Math Scholar, Developer, $200 Subscriber, and 2-Year Enterprise Partner." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://noclaude.net/play.html" />
+  <meta property="og:title" content="NoClaude.net — Walk the 5 Workspace Traps" />
+  <meta property="og:description" content="Pay $200, dodge moving red lines, pass facial KYC 100%, and still get permanently banned ($0.00 refunded)." />
+  <meta property="og:image" content="https://noclaude.net/assets/og-cover.png?v=20261223f" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NoClaude.net — Walk the 5 Workspace Traps" />
+  <meta name="twitter:description" content="Pay $200, dodge moving red lines, pass facial KYC 100%, and still get permanently banned ($0.00 refunded)." />
+  <meta name="twitter:image" content="https://noclaude.net/assets/og-cover.png?v=20261223f" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=20261223f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/play.css?v=20261223f" />
+  <link rel="stylesheet" href="./styles/banscreens.css?v=20261223f" />
+</head>
+<body>
+  <div class="play-app" id="playApp">
+    <header class="game-bar">
+      <div class="bar-left">
+        <a href="./index.html" class="back-link mono">&lt;- NOCLAUDE.NET</a>
+        <span class="bar-sep">/</span>
+        <div class="world-tabs" id="worldTabs"></div>
+      </div>
+      <div class="bar-right mono">
+        <button type="button" class="bar-btn" id="restartBtn" data-zh="R: 重开" data-en="R: RESTART">R: 重开</button>
+        <button type="button" class="bar-btn" id="sfxBtn">音效 开</button>
+        <button type="button" class="bar-btn" id="langBtn">EN</button>
+        <button type="button" class="bar-btn accent" id="certBtn" data-zh="封号截图" data-en="BAN PNG">封号截图</button>
+      </div>
+    </header>
+
+    <main class="stage-viewport">
+      <div class="game-screen-box">
+        <canvas id="gameCanvas" width="960" height="540"></canvas>
+
+        <!-- Evil Polite KYC Verification Trap Overlay -->
+        <div class="kyc-overlay hidden" id="kycOverlay"></div>
+
+        <!-- Account On-Hold Overlay (Shown when user tries to close KYC) -->
+        <div class="hold-overlay hidden" id="holdOverlay"></div>
+
+        <!-- Clean Parody Ban Finale Overlay -->
+        <div class="clear-overlay hidden" id="clearOverlay"></div>
+      </div>
+    </main>
+
+    <footer class="controls-strip">
+      <div class="controls-hint mono" id="controlsHint">
+        MOVE: A/D or ARROWS · JUMP: SPACE / W / UP (TAP = SHORT HOP) · RESTART: R
+      </div>
+      <div class="touch-controls" id="touchControls">
+        <div class="touch-group dpad-group" id="dpadGroup">
+          <button type="button" class="pad-btn dir-btn" data-act="left" aria-label="Left">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><polyline points="15 6 9 12 15 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="pad-btn dir-btn" data-act="right" aria-label="Right">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><polyline points="9 6 15 12 9 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="touch-group jump-group">
+          <button type="button" class="pad-btn primary jump-btn" data-act="jump" aria-label="Jump">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><polyline points="6 15 12 9 18 15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Portrait Rotate-to-Landscape Gate -->
+    <div class="rotate-gate" id="rotateGate">
+      <div class="rotate-card">
+        <div class="rotate-icon" aria-hidden="true">
+          <svg viewBox="0 0 72 56" width="68" height="52">
+            <rect x="6" y="10" width="22" height="38" rx="4" fill="none" stroke="rgba(244,239,228,0.35)" stroke-width="1.8" stroke-dasharray="3 3"/>
+            <path d="M33 15 C42 15 47 19 49 25" fill="none" stroke="#d9633c" stroke-width="1.8" stroke-linecap="round"/>
+            <polyline points="45 23 49.5 26 51.5 21" fill="none" stroke="#d9633c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="28" y="30" width="38" height="22" rx="4" fill="rgba(244,239,228,0.06)" stroke="#f4efe4" stroke-width="2"/>
+            <line x1="61" y1="38" x2="61" y2="44" stroke="rgba(244,239,228,0.5)" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="rotate-eyebrow mono" data-zh="NOCLAUDE.NET · 横版暗坑闯关" data-en="NOCLAUDE.NET · LANDSCAPE MODE">NOCLAUDE.NET · 横版暗坑闯关</div>
+        <h2 class="rotate-title" data-zh="请横屏开始游玩" data-en="Rotate to Landscape">请横屏开始游玩</h2>
+        <p class="rotate-sub" data-zh="旋转手机即可自动进入全屏横版模式；如果开启了竖屏锁定，点下方按钮一键横屏。" data-en="Turn your phone sideways for fullscreen play — or tap below if Portrait Lock is on.">旋转手机即可自动进入全屏横版模式；如果开启了竖屏锁定，点下方按钮一键横屏。</p>
+        <button type="button" class="rotate-cta" id="enterLandscapeBtn" data-zh="一键横屏全屏" data-en="Enter Fullscreen Landscape">一键横屏全屏</button>
+        <div class="rotate-links mono">
+          <a href="./index.html" class="rotate-back" data-zh="<- 返回首页" data-en="<- Back to Home">&lt;- 返回首页</a>
+          <span class="rotate-sep">·</span>
+          <button type="button" class="rotate-lang" id="rotateLangBtn">Switch to English</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5-Template Parody Ban Screenshot PNG Generator -->
+  <div class="modal-mask hidden" id="certModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-top mono">
+        <span data-zh="戏仿封号截图生成器" data-en="BAN SCREENSHOT GENERATOR (PARODY)">戏仿封号截图生成器</span>
+        <button type="button" class="bar-btn" id="closeCertBtn" data-zh="关闭" data-en="CLOSE">关闭</button>
+      </div>
+      <div class="cert-templates mono" id="certTemplates">
+        <button type="button" class="cert-tpl active" data-tpl="disabled" data-zh="01 / 账号已停用" data-en="01 / Disabled">01 / 账号已停用</button>
+        <button type="button" class="cert-tpl" data-tpl="kyc" data-zh="02 / 人脸 KYC 秒封" data-en="02 / Face KYC">02 / 人脸 KYC 秒封</button>
+        <button type="button" class="cert-tpl" data-tpl="restricted" data-zh="03 / 永久撤销权限" data-en="03 / Access Revoked">03 / 永久撤销权限</button>
+        <button type="button" class="cert-tpl" data-tpl="fin" data-zh="04 / 客服关闭工单" data-en="04 / Ticket Closed">04 / 客服关闭工单</button>
+        <button type="button" class="cert-tpl" data-tpl="gform" data-zh="05 / 申诉表单" data-en="05 / Appeal Form">05 / 申诉表单</button>
+      </div>
+      <div class="cert-bar">
+        <input type="text" id="certName" maxlength="28" placeholder="Anonymous Human #11428905" />
+        <button type="button" class="bar-btn accent" id="copyCertImgBtn" data-zh="复制图片" data-en="COPY PNG">复制图片</button>
+        <button type="button" class="bar-btn modal-outline" id="downloadCertBtn" data-zh="下载 PNG" data-en="DOWNLOAD PNG">下载 PNG</button>
+      </div>
+      <canvas id="certCanvas" width="1200" height="780"></canvas>
+      <div class="share-bar">
+        <span class="share-note mono" data-zh="图片可直接粘贴到 X / 微信 / Discord" data-en="Paste copied PNG straight into X / Discord">图片可直接粘贴到 X / 微信 / Discord</span>
+        <div class="share-actions">
+          <button type="button" class="bar-btn modal-outline" id="copyShareTextBtn" data-zh="复制战绩文案" data-en="COPY TEXT">复制战绩文案</button>
+          <button type="button" class="bar-btn accent" id="shareXBtn" data-zh="发到 X ->" data-en="POST ON X ->">发到 X -></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/pixel/play.js?v=20261223f"></script>
+</body>
+</html>
