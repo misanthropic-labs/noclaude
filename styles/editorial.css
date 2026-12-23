@@ -88,8 +88,13 @@ del.strike-lie {
 
 .section-dark em.hl,
 .hero-monolith em.hl,
-.survival-panel em.hl {
+.survival-panel em.hl,
+.finale-band em.hl {
   color: var(--accent-light);
+}
+
+.finale-title em.hl {
+  font-weight: inherit;
 }
 
 code {

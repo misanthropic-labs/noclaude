@@ -332,7 +332,7 @@ export const HOME_COPY = {
     },
     finale: {
       kicker: "NOCLAUDE.NET // FINAL DECISION",
-      title: "既然迟早要被封，<br />不如先自己踩一遍坑。",
+      title: "既然迟早要<em class=\"hl\">被封</em>，<br />不如先自己踩一遍坑。",
       play: "进入第 01 关 ->"
     },
     cert: { kicker: "戏仿封号截图生成器", download: "下载 PNG" }
@@ -556,7 +556,7 @@ export const HOME_COPY = {
     },
     finale: {
       kicker: "NOCLAUDE.NET // FINAL DECISION",
-      title: "You're getting banned anyway.<br />Might as well walk the traps first.",
+      title: "You're getting <em class=\"hl\">banned</em> anyway.<br />Might as well walk the traps first.",
       play: "Start Stage 01 ->"
     },
     cert: { kicker: "BAN SCREENSHOT GENERATOR (PARODY)", download: "Download PNG" }

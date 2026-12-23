@@ -2,7 +2,7 @@
 // NOCLAUDE.NET — Restrained Editorial Homepage Controller
 // =========================================================
 
-import { HOME_COPY, WORLDS_META, loadProgress, saveProgress } from "./i18n.js?v=20261223f";
+import { HOME_COPY, WORLDS_META, loadProgress, saveProgress } from "./i18n.js?v=20261223h";
 import { renderBanCertificate } from "./certificate.js?v=20261223f";
 import { renderBanScreen } from "./pixel/banscreens.js?v=20261223f";
 import { buildShareText, openXShare, copyShareText, copyCanvasPng, shareToXWithImage } from "./share.js?v=20261223f";
