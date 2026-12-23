@@ -5,7 +5,7 @@
 import { HOME_COPY, WORLDS_META, loadProgress, saveProgress } from "./i18n.js?v=20261223h";
 import { renderBanCertificate } from "./certificate.js?v=20261223f";
 import { renderBanScreen } from "./pixel/banscreens.js?v=20261223f";
-import { buildShareText, openXShare, copyShareText, copyCanvasPng, shareToXWithImage } from "./share.js?v=20261223f";
+import { buildShareText, openXShare, copyShareText, copyCanvasPng, shareToXWithImage } from "./share.js?v=20261223j";
 
 const state = loadProgress();
 let activeArtifact = "disabled";
@@ -403,8 +403,12 @@ function clearFaceTimers() {
 }
 
 function wireArtifactEvents(container, onSwitch) {
-  container.querySelector('[data-ban-act="tos"]')?.addEventListener("click", () => onSwitch("gform"));
-  container.querySelector('[data-ban-act="resubmit"]')?.addEventListener("click", () => onSwitch("fin"));
+  container.querySelectorAll('[data-ban-act="tos"]').forEach((el) => {
+    el.addEventListener("click", () => onSwitch("gform"));
+  });
+  container.querySelectorAll('[data-ban-act="resubmit"]').forEach((el) => {
+    el.addEventListener("click", () => onSwitch("fin"));
+  });
   const faceBtn = container.querySelector('[data-ban-act="faceScan"]');
   if (faceBtn) {
     faceBtn.addEventListener("click", () => {
@@ -481,7 +485,7 @@ function openBanFlow(type) {
   const stepLabel = { disabled: "01 / 05", kyc: "02 / 05", gform: "03 / 05", fin: "04 / 05", restricted: "05 / 05" }[type];
   const nextType = nextMap[type];
   const actionsHtml = `
-    ${nextType ? `<button type="button" class="dock-btn primary" id="bfNext">${isZh ? "继续下一步 ->" : "Next Step ->"}</button>` : `<a href="./play.html" class="dock-btn primary">${isZh ? "去闯关 ->" : "Play Game ->"}</a>`}
+    ${nextType ? `<button type="button" class="dock-btn primary" id="bfNext">${isZh ? "继续下一步 ->" : "Next Step ->"}</button>` : `<a href="./play.html?lang=${state.lang}" class="dock-btn primary">${isZh ? "去闯关 ->" : "Play Game ->"}</a>`}
     <button type="button" class="dock-btn" id="bfClose">${isZh ? "关闭" : "Close"}</button>
   `;
   frame.innerHTML = renderBanScreen(type, {
@@ -538,7 +542,24 @@ document.querySelectorAll(".cert-tpl").forEach((btn) => {
 
 document.getElementById("tryLoginBanBtn")?.addEventListener("click", () => openBanFlow("disabled"));
 document.getElementById("banFlowModal")?.addEventListener("click", (e) => {
-  if (e.target.id === "banFlowModal") document.getElementById("banFlowModal").classList.add("hidden");
+  if (e.target.id === "banFlowModal") {
+    clearFaceTimers();
+    document.getElementById("banFlowModal").classList.add("hidden");
+  }
+});
+
+window.addEventListener("keydown", (e) => {
+  if (e.code !== "Escape") return;
+  const banModal = document.getElementById("banFlowModal");
+  if (banModal && !banModal.classList.contains("hidden")) {
+    clearFaceTimers();
+    banModal.classList.add("hidden");
+    return;
+  }
+  const certModal = document.getElementById("certModal");
+  if (certModal && !certModal.classList.contains("hidden")) {
+    certModal.classList.add("hidden");
+  }
 });
 
 document.getElementById("langBtn").addEventListener("click", () => {

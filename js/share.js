@@ -4,7 +4,7 @@
 // clipboard PNG & text helpers with graceful fallbacks.
 // =========================================================
 
-import { WORLDS_META } from "./i18n.js?v=20261223f";
+import { WORLDS_META } from "./i18n.js?v=20261223h";
 
 export const SITE_URL = "https://noclaude.net";
 
@@ -52,12 +52,21 @@ export function openXShare(text) {
 
 function flashButtonLabel(btn, nextLabel, ms = 1800) {
   if (!btn) return;
-  const orig = btn.dataset.origLabel || btn.textContent;
-  btn.dataset.origLabel = orig;
+  if (!btn._flashing) {
+    btn._origLabel = btn.textContent;
+  }
+  btn._flashing = true;
   btn.textContent = nextLabel;
   clearTimeout(btn._flashTimer);
   btn._flashTimer = setTimeout(() => {
-    btn.textContent = btn.dataset.origLabel || orig;
+    btn._flashing = false;
+    const lang = document.documentElement.lang === "zh-CN" ? "zh" : "en";
+    if (btn.dataset && btn.dataset[lang]) {
+      btn.textContent = btn.dataset[lang];
+    } else if (btn._origLabel) {
+      btn.textContent = btn._origLabel;
+    }
+    delete btn._origLabel;
   }, ms);
 }
 

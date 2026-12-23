@@ -5,9 +5,9 @@
 // authentic parody Ban Screen -> "Pay $200 for new account").
 // =========================================================
 
-import { WORLDS_META, loadProgress, saveProgress } from "../i18n.js?v=20261223f";
+import { WORLDS_META, loadProgress, saveProgress } from "../i18n.js?v=20261223h";
 import { renderBanCertificate } from "../certificate.js?v=20261223f";
-import { buildShareText, openXShare, copyShareText, copyCanvasPng, shareToXWithImage } from "../share.js?v=20261223f";
+import { buildShareText, openXShare, copyShareText, copyCanvasPng, shareToXWithImage } from "../share.js?v=20261223j";
 import { chipSfx } from "./audio.js?v=20261223f";
 import { renderBanScreen } from "./banscreens.js?v=20261223f";
 import { createClaudeTrapStage, LOGICAL_W, LOGICAL_H } from "../game/trap-engine.js?v=20261223f";
@@ -336,11 +336,15 @@ function bootPlayPage() {
     clearOverlay.classList.remove("hidden");
     chipSfx.banStamp();
 
-    clearOverlay.querySelector('[data-ban-act="tos"]')?.addEventListener("click", () => {
-      showParodyBanFinale(result, "gform", markCleared);
+    clearOverlay.querySelectorAll('[data-ban-act="tos"]').forEach((el) => {
+      el.addEventListener("click", () => {
+        showParodyBanFinale(result, "gform", markCleared);
+      });
     });
-    clearOverlay.querySelector('[data-ban-act="resubmit"]')?.addEventListener("click", () => {
-      showParodyBanFinale(result, "fin", markCleared);
+    clearOverlay.querySelectorAll('[data-ban-act="resubmit"]').forEach((el) => {
+      el.addEventListener("click", () => {
+        showParodyBanFinale(result, "fin", markCleared);
+      });
     });
     clearOverlay.querySelector('[data-ban-act="faceScan"]')?.addEventListener("click", () => {
       clearOverlay.classList.add("hidden");
@@ -400,7 +404,28 @@ function bootPlayPage() {
     renderTabs();
   }
 
+  const certModalEl = document.getElementById("certModal");
+  const isCertModalOpen = () => certModalEl && !certModalEl.classList.contains("hidden");
+
+  function releaseAllControls() {
+    keys.clear();
+    touchState.left = false;
+    touchState.right = false;
+    touchState.jump = false;
+    document.querySelectorAll(".pad-btn.pressed").forEach((b) => b.classList.remove("pressed"));
+  }
+
+  window.addEventListener("blur", releaseAllControls);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) releaseAllControls();
+  });
+
   window.addEventListener("keydown", (e) => {
+    if (e.code === "Escape" && isCertModalOpen()) {
+      certModalEl.classList.add("hidden");
+      return;
+    }
+    if (isCertModalOpen()) return;
     if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
     if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) e.preventDefault();
     if (e.code === "Escape" && mode === "kyc") {
@@ -556,6 +581,10 @@ function bootPlayPage() {
         lastRunContext.overrideScreen,
         false
       );
+    } else if (mode === "kyc" && pendingKycInfo) {
+      game = createClaudeTrapStage(currentStageId, state.lang, burnedDollars);
+      renderTabs();
+      openEvilKycModal(pendingKycInfo);
     } else if (mode === "hold" && pendingKycInfo) {
       game = createClaudeTrapStage(currentStageId, state.lang, burnedDollars);
       renderTabs();
@@ -591,6 +620,7 @@ function bootPlayPage() {
   }
 
   function openCert(preferredTpl) {
+    releaseAllControls();
     const m = document.getElementById("certModal");
     const inp = document.getElementById("certName");
     certTemplate = typeof preferredTpl === "string" ? preferredTpl : STAGE_DEFAULT_TPL[currentStageId - 1] || "disabled";
@@ -663,7 +693,7 @@ function bootPlayPage() {
     const dt = Math.min(0.033, (ts - lastTs) / 1000);
     lastTs = ts;
 
-    if (mode === "playing" && game) {
+    if (mode === "playing" && game && !isCertModalOpen()) {
       const left = keys.has("ArrowLeft") || keys.has("KeyA") || touchState.left;
       const right = keys.has("ArrowRight") || keys.has("KeyD") || touchState.right;
       const up = keys.has("ArrowUp") || keys.has("KeyW");
