@@ -19,6 +19,6 @@ body:
     attributes:
       label: Details / 具体描述
       description: Describe your trap idea, copy tweak, or bug reproduction steps (device/browser if reporting a bug).
-      placeholder: "Stage 03 idea: add a fake 'Upgrade to Max' button that..."
+      placeholder: "Stage 03 idea: add a fake 'Upgrade to Ultra' button that..."
     validations:
       required: true

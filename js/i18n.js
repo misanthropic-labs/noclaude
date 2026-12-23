@@ -82,7 +82,7 @@ export const WORLDS_META = [
       banReason: "扣款 $200 后封号，退款金额 $0.00。"
     },
     en: {
-      role: "Pro / Max ($200)",
+      role: "Ultra ($200)",
       title: "$200 Self-Serve Refund Desk",
       sub: "Locked out two hours after your <strong>$200</strong> charge cleared? No worries — the Refund button is right in front of you. <em class=\"hl\">Just walk up and click it</em>.",
       ability: "Chase & Backtrack",
@@ -129,7 +129,7 @@ export const HOME_COPY = {
         sayLbl: "anthropic.com/company · 原话",
         say: "「善待我们的用户。我们在与用户及世界的每一次互动中，都秉持慷慨与善意。」",
         n1Val: "$200",
-        n1Lbl: "Max 月费",
+        n1Lbl: "Ultra 月费",
         n2Val: "89.4%",
         n2Lbl: "申诉维持封禁",
         n3Val: "7 年",
@@ -304,7 +304,7 @@ export const HOME_COPY = {
             handle: "升级即封 · 退款无门",
             url: "https://www.reddit.com/r/ClaudeCoding/comments/1xm1yfy/new_max_20x_account_suspended_after_1_week_of/",
             urlLabel: "Reddit 原帖 ->",
-            text: "大量开发者记录了同一剧本：刚刷完 <strong>$200/月 Max 20x 套餐</strong>或重度跑 Claude Code，立刻弹出 <code>API Error: 401</code> 与自动停用页；账单按「违反条款」不予退还，按比例退款也石沉大海。"
+            text: "大量开发者记录了同一剧本：刚刷完 <strong>$200/月 Ultra（原 Max 20x）套餐</strong>或重度跑 Claude Code，立刻弹出 <code>API Error: 401</code> 与自动停用页；账单按「违反条款」不予退还，按比例退款也石沉大海。"
           },
           {
             author: "r/Anthropic · AI 客服 Fin",
@@ -353,7 +353,7 @@ export const HOME_COPY = {
         sayLbl: "ANTHROPIC.COM/COMPANY · VERBATIM",
         say: "\"Be good to our users. We cultivate generosity and kindness in all our interactions—with our users, and with the world at large.\"",
         n1Val: "$200",
-        n1Lbl: "MAX PLAN",
+        n1Lbl: "ULTRA PLAN",
         n2Val: "89.4%",
         n2Lbl: "APPEALS DENIED",
         n3Val: "7 YRS",
@@ -528,7 +528,7 @@ export const HOME_COPY = {
             handle: "Pay-to-401 pattern",
             url: "https://www.reddit.com/r/ClaudeCoding/comments/1xm1yfy/new_max_20x_account_suspended_after_1_week_of/",
             urlLabel: "Reddit ->",
-            text: "Developers repeatedly documented the same sequence: pay for the <strong>$200/mo Max 20x tier</strong> or run heavy Claude Code sessions, immediately hit <code>API Error: 401</code> and an automated ban, with prorated refunds denied under ToS forfeiture."
+            text: "Developers repeatedly documented the same sequence: pay for the <strong>$200/mo Ultra (formerly Max 20x) tier</strong> or run heavy Claude Code sessions, immediately hit <code>API Error: 401</code> and an automated ban, with prorated refunds denied under ToS forfeiture."
           },
           {
             author: "r/Anthropic · Fin Support Bot",

@@ -5,9 +5,9 @@
 // authentic parody Ban Screen -> "Pay $200 for new account").
 // =========================================================
 
-import { WORLDS_META, loadProgress, saveProgress } from "../i18n.js?v=20261223h";
-import { renderBanCertificate } from "../certificate.js?v=20261223f";
-import { buildShareText, openXShare, copyShareText, copyCanvasPng, shareToXWithImage } from "../share.js?v=20261223j";
+import { WORLDS_META, loadProgress, saveProgress } from "../i18n.js?v=20261223k";
+import { renderBanCertificate } from "../certificate.js?v=20261223k";
+import { buildShareText, openXShare, copyShareText, copyCanvasPng, shareToXWithImage } from "../share.js?v=20261223k";
 import { chipSfx } from "./audio.js?v=20261223f";
 import { renderBanScreen } from "./banscreens.js?v=20261223f";
 import { createClaudeTrapStage, LOGICAL_W, LOGICAL_H } from "../game/trap-engine.js?v=20261223f";

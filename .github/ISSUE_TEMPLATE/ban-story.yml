@@ -21,7 +21,8 @@ body:
     attributes:
       label: Account Tier / 账号档位
       options:
-        - Claude Max ($200/mo)
+        - Claude Ultra ($200/mo)
+        - Claude Max ($100/mo)
         - Claude Pro ($20/mo)
         - Enterprise / Partner Program (B2B)
         - API / Console

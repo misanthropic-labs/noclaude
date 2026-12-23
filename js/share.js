@@ -4,7 +4,7 @@
 // clipboard PNG & text helpers with graceful fallbacks.
 // =========================================================
 
-import { WORLDS_META } from "./i18n.js?v=20261223h";
+import { WORLDS_META } from "./i18n.js?v=20261223k";
 
 export const SITE_URL = "https://noclaude.net";
 

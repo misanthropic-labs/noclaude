@@ -5,7 +5,7 @@
 // Templates: disabled | kyc | restricted | fin | gform
 // =========================================================
 
-import { WORLDS_META } from "./i18n.js?v=20261223f";
+import { WORLDS_META } from "./i18n.js?v=20261223k";
 
 function roundRectPath(ctx, x, y, w, h, r) {
   const rr = Math.min(r, w / 2, h / 2);
