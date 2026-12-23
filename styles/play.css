@@ -149,6 +149,14 @@ body {
   border-color: #4a4740;
 }
 
+.bar-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 8px;
+  text-decoration: none;
+}
+
 .bar-btn.accent {
   background: var(--accent);
   border-color: var(--accent);

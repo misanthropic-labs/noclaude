@@ -181,6 +181,19 @@ code {
   background: var(--accent);
 }
 
+.nav-github {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-2);
+  padding: 4px;
+  transition: color 0.15s ease;
+}
+
+.nav-github:hover {
+  color: var(--accent);
+}
+
 .lang-switch {
   background: none;
   border: none;
@@ -1497,10 +1510,24 @@ code {
   }
   .nav-inner {
     height: 54px;
-    gap: 12px;
+    gap: 10px;
+  }
+  .wordmark {
+    font-size: 12.5px;
+    letter-spacing: 0.1em;
+    gap: 7px;
+  }
+  .wordmark-icon {
+    width: 21px;
+    height: 21px;
   }
   .nav-links {
-    gap: 12px;
+    gap: 10px;
+  }
+  .nav-play {
+    font-size: 12px;
+    padding: 5px 11px;
+    white-space: nowrap;
   }
   .hero {
     padding: 28px 0 56px;
