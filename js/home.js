@@ -270,20 +270,69 @@ function getLocalTelemetryLine(lang) {
     : `<strong>TZ</strong> ${tz} · <strong>OS</strong> ${plat} · <strong>VIEWPORT</strong> ${vp} · <strong>LANG</strong> ${uiLang} · <strong>BIOMETRICS</strong> PENDING LIVE SCAN · <strong>GIT_HASH (rh)</strong> READY · <strong>STATUS</strong> ${status}`;
 }
 
+function syncPrivacyUi(el, animateReject = false) {
+  const p = HOME_COPY[state.lang]?.evidence?.privacy;
+  if (!el || !p) return;
+
+  const isZh = state.lang === "zh";
+  const isOff = privacyClicks === 1;
+  const isForcedBackOn = privacyClicks >= 2;
+
+  const btn = el.querySelector("#privacyTrapSwitch");
+  const stateLbl = el.querySelector("#privacySwitchState");
+  const verdictSlot = el.querySelector("#privacyVerdictSlot");
+  const telemetryLine = el.querySelector("#privacyTelemetryLine");
+
+  if (btn) {
+    btn.classList.toggle("off", isOff);
+    btn.classList.toggle("flagged", isForcedBackOn);
+    btn.setAttribute("aria-pressed", String(!isOff));
+    if (animateReject && isForcedBackOn) {
+      btn.classList.remove("rejecting");
+      void btn.offsetWidth; // Restart spring-back animation on every stubborn click
+      btn.classList.add("rejecting");
+    }
+  }
+
+  if (stateLbl) {
+    stateLbl.classList.toggle("flagged", privacyClicks >= 1);
+    if (privacyClicks === 0) {
+      stateLbl.textContent = isZh ? "已开启" : "ON";
+    } else if (privacyClicks === 1) {
+      stateLbl.textContent = isZh ? "已关闭 · 标红" : "OFF · FLAGGED";
+    } else {
+      stateLbl.textContent = isZh ? "已强制锁死" : "LOCKED ON";
+    }
+  }
+
+  if (verdictSlot) {
+    if (privacyClicks === 0) {
+      verdictSlot.innerHTML = "";
+    } else if (privacyClicks === 1) {
+      verdictSlot.innerHTML = `<div class="privacy-verdict">${p.verdict1}</div>`;
+    } else {
+      const blocked = privacyClicks - 2;
+      const extraNote =
+        blocked >= 1
+          ? `<br/><span class="privacy-verdict-counter mono">${
+              isZh
+                ? `第 ${blocked} 次尝试关闭已自动回弹 · 「可疑信号」+${blocked}`
+                : `Opt-out attempt #${blocked} auto-reverted · "Suspicious signal" +${blocked}`
+            }</span>`
+          : "";
+      verdictSlot.innerHTML = `<div class="privacy-verdict">${p.verdict2}${extraNote}</div>`;
+    }
+  }
+
+  if (telemetryLine) {
+    telemetryLine.innerHTML = getLocalTelemetryLine(state.lang);
+  }
+}
+
 function renderPrivacyLedger() {
   const el = document.getElementById("privacyLedger");
   const p = HOME_COPY[state.lang]?.evidence?.privacy;
   if (!el || !p) return;
-
-  const isOff = privacyClicks === 1;
-  const isForcedBackOn = privacyClicks >= 2;
-  const switchCls = isForcedBackOn ? "switch-btn flagged" : isOff ? "switch-btn off" : "switch-btn";
-  const verdictHtml =
-    privacyClicks === 1
-      ? `<div class="privacy-verdict">${p.verdict1}</div>`
-      : privacyClicks >= 2
-      ? `<div class="privacy-verdict">${p.verdict2}</div>`
-      : "";
 
   el.innerHTML = `
     <div class="privacy-head">
@@ -298,9 +347,12 @@ function renderPrivacyLedger() {
             <div class="privacy-toggle-title">${p.toggleTitle}</div>
             <p class="privacy-toggle-desc">${p.toggleDesc}</p>
           </div>
-          <button type="button" class="${switchCls}" id="privacyTrapSwitch" aria-pressed="${!isOff}" aria-label="Toggle model training"></button>
+          <div class="privacy-switch-wrap">
+            <button type="button" class="switch-btn" id="privacyTrapSwitch" aria-pressed="true" aria-label="Toggle model training"></button>
+            <span class="privacy-switch-state mono" id="privacySwitchState"></span>
+          </div>
         </div>
-        ${verdictHtml}
+        <div id="privacyVerdictSlot"></div>
 
         <div class="retention-grid">
           ${p.ret
@@ -319,7 +371,7 @@ function renderPrivacyLedger() {
       <div>
         <div class="telemetry-receipt mono">
           <div style="color:var(--ink-3);margin-bottom:4px;">${p.telemetryPrefix}</div>
-          <div>${getLocalTelemetryLine(state.lang)}</div>
+          <div id="privacyTelemetryLine"></div>
         </div>
 
         <div class="leak-notes">
@@ -336,9 +388,11 @@ function renderPrivacyLedger() {
     </div>
   `;
 
+  syncPrivacyUi(el, false);
+
   el.querySelector("#privacyTrapSwitch")?.addEventListener("click", () => {
     privacyClicks += 1;
-    renderPrivacyLedger();
+    syncPrivacyUi(el, privacyClicks >= 3);
   });
 }
 
