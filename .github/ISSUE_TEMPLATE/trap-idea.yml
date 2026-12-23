@@ -1,0 +1,24 @@
+name: Trap Idea or Bug / 新暗坑创意或 Bug 反馈
+description: Pitch a new workspace trap, suggest copy/translation improvements, or report a bug.
+title: "[Trap / Bug] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category / 类型
+      options:
+        - New In-Game Trap or Stage Idea
+        - Copy / Bilingual Translation Improvement
+        - Gameplay or UI Bug
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details / 具体描述
+      description: Describe your trap idea, copy tweak, or bug reproduction steps (device/browser if reporting a bug).
+      placeholder: "Stage 03 idea: add a fake 'Upgrade to Max' button that..."
+    validations:
+      required: true

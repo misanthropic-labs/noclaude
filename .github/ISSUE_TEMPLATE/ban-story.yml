@@ -1,0 +1,48 @@
+name: Submit a Ban Story / 投稿真实封号实录
+description: Share a verified public account ban, KYC lockout, or appeal dead-end (HN / Reddit / X).
+title: "[Story] "
+labels: ["community-story"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit a publicly verifiable account-ban record for potential inclusion in the archive or game copy.
+        **Privacy reminder:** Do not paste private emails, billing details, passwords, or unredacted ID documents.
+  - type: input
+    id: source_url
+    attributes:
+      label: Public Source Link / 公开出处链接
+      description: Link to a public Hacker News, Reddit, X, or blog post.
+      placeholder: https://news.ycombinator.com/item?id=...
+    validations:
+      required: true
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Account Tier / 账号档位
+      options:
+        - Claude Max ($200/mo)
+        - Claude Pro ($20/mo)
+        - Enterprise / Partner Program (B2B)
+        - API / Console
+        - Academic (.edu) / Researcher
+        - Free / Other
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What Happened / 经过简述
+      description: Briefly describe the trigger (if any), timeline, and outcome.
+      placeholder: Paid $200, used a residential IP, prompted for facial KYC, passed 100%, permanently disabled seconds later ($0.00 refunded)...
+    validations:
+      required: true
+  - type: checkboxes
+    id: checkpoints
+    attributes:
+      label: Classic Speedrun Checkpoints / 经典打卡项
+      options:
+        - label: Banned shortly after billing ($0.00 refunded)
+        - label: Prompted for government ID / facial liveness KYC
+        - label: Received "Final decision" / AI support closed the ticket
+        - label: No specific policy clause cited

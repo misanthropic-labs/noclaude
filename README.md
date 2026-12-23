@@ -33,6 +33,13 @@ Pure static site — zero build command required:
 - **Cloudflare Pages**: Connect `misanthropic-labs/noclaude`, leave build command empty, set build output directory to `/`, and bind custom domain `noclaude.net`.
 - **GitHub Pages**: Deploy directly from `main` / root (`.nojekyll` included).
 
+## Contributing
+
+Pull requests and issues are open and welcome — whether you want to submit a publicly verifiable ban story, pitch a new in-game trap, improve `zh`/`en` copy, or fix a bug.
+
+- Read [CONTRIBUTING.md](./CONTRIBUTING.md) for quick guidelines.
+- Use [GitHub Issues](https://github.com/misanthropic-labs/noclaude/issues/new/choose) to submit a ban story or trap idea.
+
 ## Disclaimer & License
 
 Independent, non-commercial criticism and satirical parody by **Misanthropic**. Not affiliated with, endorsed by, or sponsored by Anthropic, PBC.
